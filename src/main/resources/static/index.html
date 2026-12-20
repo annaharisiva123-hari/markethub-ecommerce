@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub — Multi-Vendor E-Commerce Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">Market<span>Hub</span></div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="showSection('store')">Storefront</button>
+            <button class="nav-btn hidden" id="buyerOrdersBtn" onclick="showSection('buyerOrders')">My Orders</button>
+            <button class="nav-btn hidden" id="vendorBtn" onclick="showSection('vendor')">Vendor Portal</button>
+            <button class="nav-btn hidden" id="adminBtn" onclick="showSection('admin')">Admin Dashboard</button>
+        </div>
+        <div class="auth-area" id="authArea">
+            <button class="btn btn-primary" onclick="openAuthModal()">Sign In / Register</button>
+        </div>
+    </nav>
+
+    <!-- One-Click Demo Bar for Quick Testing / Interview Demos -->
+    <div class="demo-bar">
+        <span>Quick Demo Login:</span>
+        <button onclick="quickLogin('buyer@markethub.com', 'buyer123')">Buyer View</button>
+        <button onclick="quickLogin('vendor@markethub.com', 'vendor123')">Vendor View</button>
+        <button onclick="quickLogin('admin@markethub.com', 'admin123')">Admin View</button>
+    </div>
+
+    <main class="container">
+        <!-- 1. STOREFRONT (BUYER) -->
+        <section id="storeSection">
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Search products..." oninput="loadProducts()">
+                <select id="categoryFilter" onchange="loadProducts()">
+                    <option value="ALL">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home">Home</option>
+                </select>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- BUYER ORDERS -->
+        <section id="buyerOrdersSection" class="hidden">
+            <h2>My Order History</h2>
+            <div id="buyerOrdersList" class="table-container"></div>
+        </section>
+
+        <!-- 2. VENDOR PORTAL -->
+        <section id="vendorSection" class="hidden">
+            <div class="section-header">
+                <h2>Vendor Portal</h2>
+                <button class="btn btn-primary" onclick="toggleProductForm()">+ Add New Product</button>
+            </div>
+
+            <div id="productFormCard" class="card hidden">
+                <h3>Add Product</h3>
+                <form onsubmit="addProduct(event)" class="grid-form">
+                    <input type="text" id="pName" placeholder="Product Name" required>
+                    <input type="number" step="0.01" id="pPrice" placeholder="Price ($)" required>
+                    <input type="number" id="pStock" placeholder="Stock Quantity" required>
+                    <select id="pCategory" required>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Home">Home</option>
+                    </select>
+                    <input type="url" id="pImage" placeholder="Image URL (optional)">
+                    <input type="text" id="pDesc" placeholder="Short Description" required>
+                    <button type="submit" class="btn btn-primary">Publish Product</button>
+                </form>
+            </div>
+
+            <h3>My Products</h3>
+            <div id="vendorProductsList" class="table-container"></div>
+
+            <h3>Incoming Orders</h3>
+            <div id="vendorOrdersList" class="table-container"></div>
+        </section>
+
+        <!-- 3. ADMIN DASHBOARD -->
+        <section id="adminSection" class="hidden">
+            <h2>Admin Dashboard</h2>
+            <div class="stats-grid" id="adminStats"></div>
+            <h3>User & Vendor Management</h3>
+            <div id="adminUsersList" class="table-container"></div>
+        </section>
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2 id="authTitle">Sign In</h2>
+            <form onsubmit="handleAuth(event)">
+                <input type="text" id="authName" placeholder="Full Name" class="hidden">
+                <input type="email" id="authEmail" placeholder="Email Address" required>
+                <input type="password" id="authPassword" placeholder="Password" required>
+                <select id="authRole" class="hidden">
+                    <option value="USER">Register as Buyer</option>
+                    <option value="VENDOR">Register as Vendor (Requires Approval)</option>
+                </select>
+                <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Sign In</button>
+            </form>
+            <p class="toggle-auth" onclick="toggleAuthMode()" id="toggleAuthText">New here? Create an account</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+</body>
+</html>
